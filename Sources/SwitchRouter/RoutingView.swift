@@ -28,7 +28,7 @@ public struct RoutingView<Route, Content>: View where Route: Identifiable, Route
                 .show(item: $router.presentedItem,
                       isFullScreen: router.isFullScreen,
                       content: {
-                    let newRouter = Router(presentingRouter: router)
+                    let newRouter = Router(root: router.root, presentingRouter: router)
                     RoutingView(root: $0, router: .constant(newRouter), content: content)
                 })
         }

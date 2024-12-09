@@ -10,6 +10,8 @@ import Foundation
 @Observable
 public final class Router<Route: Hashable>: Routing {
 
+    public let root: Route
+
     var navigationPath: [Route] = []
 
     var presentedItem: Route?
@@ -18,11 +20,13 @@ public final class Router<Route: Hashable>: Routing {
 
     weak var presentingRouter: Router?
 
-    init(presentingRouter: Router? = nil) {
+    init(root: Route, presentingRouter: Router? = nil) {
+        self.root = root
         self.presentingRouter = presentingRouter
     }
 
-    public init() {
+    public init(root: Route) {
+        self.root = root
         self.presentingRouter = nil
     }
 }
