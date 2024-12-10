@@ -7,118 +7,44 @@
 
 import Foundation
 
+/// A router class that manages navigation and presentation logic for screens.
+/// This is a generic class where `Route` represents the type of route used for navigation.
 @Observable
-public final class Router<Route: Hashable>: Routing {
+public final class Router<Route: Hashable>: Routing {    
 
-    public let root: Route
-
+    /// The navigation path representing the stack of routes in the navigation hierarchy.
     var navigationPath: [Route] = []
 
+    /// The currently presented screen's corresponding route, if any.
     var presentedItem: Route?
 
-    var isFullScreen: Bool = false
+    /// The style in which the presented screen is displayed.
+    var presentationStyle: PresentationStyle = .sheet
 
+    /// A flag indicating whether the presented screen has a navigation stack.
+    var hasNavigation: Bool = true
+
+    /// A reference to the router instance that is presenting the current screen.
+    /// This establishes a parent-child relationship between routers.
     weak var presentingRouter: Router?
 
+    /// Private initializer for internal use, allowing configuration of the root route
+    /// and the reference to the presenting router.
+    /// - Parameters:
+    ///   - root: The root route for the router.
+    ///   - presentingRouter: The parent router presenting this one, if any.
     init(root: Route, presentingRouter: Router? = nil) {
         self.root = root
         self.presentingRouter = presentingRouter
     }
 
+    /// The root route of the navigation hierarchy.
+    public let root: Route
+
+    /// Public initializer to create a router with only a root route.
+    /// - Parameter root: The root route for the router.
     public init(root: Route) {
         self.root = root
         self.presentingRouter = nil
-    }
-}
-
-// MARK: Helper Methods
-
-extension Router {
-
-    private func rootRouter(_ router: Router?) -> Router? {
-        guard router?.presentingRouter != nil else { return router }
-
-        return rootRouter(router?.presentingRouter)
-    }
-
-    private func router(for presentedRoute: Route?, currentRouter: Router?) -> Router? {
-        guard currentRouter != nil else {
-            assertionFailure("\(presentedRoute.debugDescription) is not presented.")
-            return nil
-        }
-        guard currentRouter?.presentedItem != presentedRoute else { return currentRouter }
-
-        return router(for: presentedRoute, currentRouter: currentRouter?.presentingRouter)
-    }
-}
-
-// MARK: Navigation
-
-extension Router {
-
-    public func navigate(to route: Route) {
-        navigationPath.append(route)
-    }
-
-    public func navigateBack() {
-        guard !navigationPath.isEmpty else { return }
-        navigationPath.removeLast()
-    }
-
-    public func navigateToRoot() {
-        navigationPath = []
-    }
-}
-
-// MARK: Presentation
-
-extension Router {
-
-    public func show(route: Route, fullScreen: Bool = false) {
-        isFullScreen = fullScreen
-        presentedItem = route
-    }
-
-    public func dismiss() {
-        presentingRouter?.presentedItem = nil
-    }
-
-    public func dismiss(to route: Route) {
-        let rootRouter = router(for: route, currentRouter: self)
-        rootRouter?.presentedItem = nil
-    }
-
-    public func dismissAll() {
-        let rootRouter = rootRouter(self)
-        rootRouter?.presentedItem = nil
-    }
-}
-
-// MARK: Convenience Methods
-
-extension Router {
-
-    func close(to route: Route) {
-        if presentingRouter?.presentedItem != nil && navigationPath.isEmpty {
-            dismiss(to: route)
-        } else {
-            navigate(to: route)
-        }
-    }
-
-    public func close() {
-        if presentingRouter?.presentedItem != nil && navigationPath.isEmpty {
-            dismiss()
-        } else {
-            navigateBack()
-        }
-    }
-
-    public func closeAll() {
-        if presentingRouter?.presentedItem != nil && navigationPath.isEmpty {
-            dismissAll()
-        } else {
-            navigateToRoot()
-        }
     }
 }

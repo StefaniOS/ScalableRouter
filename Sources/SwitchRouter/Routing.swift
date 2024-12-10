@@ -22,7 +22,7 @@ public protocol Presenting<S> {
 
     associatedtype S
 
-    func show(route: S, fullScreen: Bool)
+    func show(route: S, style: PresentationStyle, navigation: Bool)
 
     func dismiss()
 
@@ -33,11 +33,4 @@ public protocol Presenting<S> {
     func close()
 
     func closeAll()
-}
-
-public extension Presenting {
-
-    func show(route: S, fullScreen: Bool) {
-        show(route: route, fullScreen: fullScreen)
-    }
 }
