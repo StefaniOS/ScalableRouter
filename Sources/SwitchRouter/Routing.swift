@@ -22,7 +22,7 @@ public protocol Presenting<S> {
 
     associatedtype S
 
-    func show(route: S, style: PresentationStyle, navigation: Bool)
+    func show(route: S, style: PresentationStyle, navigable: Bool)
 
     func dismiss()
 

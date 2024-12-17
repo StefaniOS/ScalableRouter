@@ -19,16 +19,26 @@ public struct RoutingView<Route, Content>: View where Route: Identifiable, Route
     @ViewBuilder
     private let content: (Route, Router<Route>) -> Content
 
+    /// Internal initializer used to present a new route with its own navigation context.
     fileprivate init(presentedRoot: Route,
                      router: Router<Route>,
-                     navigation: Bool,
+                     navigable: Bool,
                      @ViewBuilder content: @escaping (_ route: Route, _ router: Router<Route>) -> Content) {
         _router = Bindable(router)
         self.presentedRoot = presentedRoot
-        self.hasNavigation = navigation
+        self.hasNavigation = navigable
         self.content = content
     }
 
+    /// Initializes the view with a router and a content builder closure.
+    ///
+    /// - Parameters:
+    ///   - router: The `Router` instance used to manage navigation or routing logic.
+    ///   - content: A closure that builds the view content.
+    ///              It takes two parameters:
+    ///                1. `route`: The current route of type `Route`.
+    ///                2. `router`: The current router instance to allow for additional routing logic.
+    ///                           Use this for parameter to navigate inside the top presented view in case it allows navigation.
     public init(router: Router<Route>,
                 @ViewBuilder content: @escaping (_ route: Route, _ router: Router<Route>) -> Content) {
         _router = Bindable(router)
@@ -64,14 +74,14 @@ public struct RoutingView<Route, Content>: View where Route: Identifiable, Route
     @ViewBuilder
     private func makePresentedContent(for item: Route) -> some View {
         let newRouter = Router(root: router.root, presentingRouter: router)
-        RoutingView(presentedRoot: item, router: newRouter, navigation: router.hasNavigation, content: content)
+        RoutingView(presentedRoot: item, router: newRouter, navigable: router.hasNavigation, content: content)
     }
 }
 
-private extension View {
+extension View {
 
     @ViewBuilder
-    func show<Item, Content>(item: Binding<Item?>,
+    fileprivate func show<Item, Content>(item: Binding<Item?>,
                              style: PresentationStyle,
                              @ViewBuilder content: @escaping (Item) -> Content) -> some View where Item: Identifiable, Content: View {
         switch style {

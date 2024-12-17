@@ -15,8 +15,8 @@ public enum PresentationStyle {
 
 public extension Router {
 
-    func show(route: Route, style: PresentationStyle = .sheet, navigation: Bool = true) {
-        hasNavigation = navigation
+    func show(route: Route, style: PresentationStyle = .sheet, navigable: Bool = true) {
+        hasNavigation = navigable
         presentationStyle = style
         presentedItem = route
     }
