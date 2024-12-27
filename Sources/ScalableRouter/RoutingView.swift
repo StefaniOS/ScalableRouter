@@ -48,7 +48,6 @@ public struct RoutingView<Route, Content>: View where Route: Identifiable, Route
     }
 
     public var body: some View {
-        let _ = Self._printChanges()
         if hasNavigation {
             NavigationStack(path: $router.navigationPath) {
                 rootView
