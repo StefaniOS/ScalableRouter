@@ -1,6 +1,6 @@
 //
 //  Router+Navigation.swift
-//  switch-router
+//  ScalableRouter
 //
 //  Created by Stepan Vardanyan on 10.12.24.
 //
