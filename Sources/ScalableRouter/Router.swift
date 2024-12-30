@@ -12,6 +12,9 @@ import Foundation
 @Observable
 public final class Router<Route: Hashable>: Routing {    
 
+    /// The root route of the navigation hierarchy.
+    let root: Route
+
     /// The navigation path representing the stack of routes in the navigation hierarchy.
     var navigationPath: [Route] = []
 
@@ -37,9 +40,6 @@ public final class Router<Route: Hashable>: Routing {
         self.root = root
         self.presentingRouter = presentingRouter
     }
-
-    /// The root route of the navigation hierarchy.
-    public let root: Route
 
     /// Public initializer to create a router with only a root route.
     /// - Parameter root: The root route for the router.
