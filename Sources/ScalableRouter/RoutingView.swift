@@ -1,9 +1,4 @@
-//
-//  Router.swift
-//  SwitchRouter
-//
 //  Created by Stepan Vardanyan on 27.11.24.
-//
 
 import SwiftUI
 
@@ -16,6 +11,8 @@ public struct RoutingView<Route, Content>: View where Route: Identifiable, Route
 
     private let hasNavigation: Bool
 
+    private let rootContent: Content
+
     @ViewBuilder
     private let content: (Route, Router<Route>) -> Content
 
@@ -27,6 +24,7 @@ public struct RoutingView<Route, Content>: View where Route: Identifiable, Route
         _router = Bindable(router)
         self.presentedRoot = presentedRoot
         self.hasNavigation = navigable
+        self.rootContent = content(presentedRoot, router)
         self.content = content
     }
 
@@ -42,8 +40,10 @@ public struct RoutingView<Route, Content>: View where Route: Identifiable, Route
     public init(router: Router<Route>,
                 @ViewBuilder content: @escaping (_ route: Route, _ router: Router<Route>) -> Content) {
         _router = Bindable(router)
-        self.presentedRoot = router.root
+        guard let root = router.root else { fatalError("Root route must not be nil") }
+        self.presentedRoot = root
         self.hasNavigation = true
+        self.rootContent = content(root, router)
         self.content = content
     }
 
@@ -64,16 +64,16 @@ public struct RoutingView<Route, Content>: View where Route: Identifiable, Route
     }
 
     private var rootView: some View {
-        content(presentedRoot, router)
+        rootContent
             .navigationDestination(for: Route.self, destination: {
                 content($0, router)
             })
     }
 
-    @ViewBuilder
     private func makePresentedContent(for item: Route) -> some View {
-        let newRouter = Router(root: router.root, presentingRouter: router)
-        RoutingView(presentedRoot: item, router: newRouter, navigable: router.hasNavigation, content: content)
+        guard let root = router.root else { fatalError("Root route must not be nil") }
+        let newRouter = Router(root: root, presentingRouter: router)
+        return RoutingView(presentedRoot: item, router: newRouter, navigable: router.hasNavigation, content: content)
     }
 }
 
@@ -81,13 +81,13 @@ extension View {
 
     @ViewBuilder
     fileprivate func show<Item, Content>(item: Binding<Item?>,
-                             style: PresentationStyle,
-                             @ViewBuilder content: @escaping (Item) -> Content) -> some View where Item: Identifiable, Content: View {
+                                         style: PresentationStyle,
+                                         @ViewBuilder content: @escaping (Item) -> Content) -> some View where Item: Identifiable, Content: View {
         switch style {
         case .fullscreen:
-            #if !os(macOS)
+#if !os(macOS)
             fullScreenCover(item: item, content: content)
-            #endif
+#endif
         case .sheet:
             sheet(item: item, content: content)
         }

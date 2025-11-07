@@ -1,19 +1,14 @@
-//
-//  Router.swift
-//  SwitchRouter
-//
 //  Created by Stepan Vardanyan on 28.11.24.
-//
 
 import Foundation
 
 /// A router class that manages navigation and presentation logic for screens.
 /// This is a generic class where `Route` represents the type of route used for navigation.
 @Observable
-public final class Router<Route: Hashable>: Routing {    
+public final class Router<Route: Hashable>: Routing {
 
     /// The root route of the navigation hierarchy.
-    let root: Route
+    public let root: Route?
 
     /// The navigation path representing the stack of routes in the navigation hierarchy.
     var navigationPath: [Route] = []
@@ -45,6 +40,12 @@ public final class Router<Route: Hashable>: Routing {
     /// - Parameter root: The root route for the router.
     public init(root: Route) {
         self.root = root
+        self.presentingRouter = nil
+    }
+
+    /// Public initializer to create a router with no root.
+    public init () {
+        self.root = nil
         self.presentingRouter = nil
     }
 }

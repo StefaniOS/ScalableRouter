@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		2A6DCC7C2EAE8D4B00763D36 /* ScalableRouter in Frameworks */ = {isa = PBXBuildFile; productRef = 2A6DCC7B2EAE8D4B00763D36 /* ScalableRouter */; };
+		2AEA6B422EBD108700F29A41 /* ScalableRouter in Frameworks */ = {isa = PBXBuildFile; productRef = 2AE8628E2EAABAAF0088A23D /* ScalableRouter */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -27,6 +28,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2AEA6B422EBD108700F29A41 /* ScalableRouter in Frameworks */,
 				2A6DCC7C2EAE8D4B00763D36 /* ScalableRouter in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

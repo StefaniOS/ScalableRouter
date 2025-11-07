@@ -1,9 +1,4 @@
-//
-//  Router+Routing.swift
-//  ScalableRouter
-//
 //  Created by Stepan Vardanyan on 10.12.24.
-//
 
 /// Defines the presentation style for a screen.
 public enum PresentationStyle {
@@ -44,7 +39,7 @@ public extension Router {
         if presentingRouter?.presentedItem != nil && navigationPath.isEmpty {
             dismiss(to: route)
         } else {
-            navigate(to: route)
+            navigateBack(to: route)
         }
     }
 
@@ -80,7 +75,7 @@ extension Router {
             assertionFailure("\(presentedRoute.debugDescription) is not presented.")
             return nil
         }
-        guard currentRouter?.presentedItem != presentedRoute else { return currentRouter }
+        guard currentRouter?.presentingRouter?.presentedItem != presentedRoute else { return currentRouter }
 
         return router(for: presentedRoute, currentRouter: currentRouter?.presentingRouter)
     }
