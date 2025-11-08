@@ -26,6 +26,11 @@ public final class Router<Route: Hashable>: Routing {
     /// This establishes a parent-child relationship between routers.
     weak var presentingRouter: Router?
 
+    /// A flag indicating whether a navigation push (or route transition) is currently in progress.
+    /// This can be used to prevent multiple simultaneous navigations or to trigger UI updates
+    /// while the navigation animation is running.
+    var isNavigating: Bool = false
+
     /// Private initializer for internal use, allowing configuration of the root route
     /// and the reference to the presenting router.
     /// - Parameters:

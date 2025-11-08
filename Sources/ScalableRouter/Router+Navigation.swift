@@ -5,6 +5,7 @@
 public extension Router {
 
     func navigate(to route: Route) {
+        isNavigating = true
         navigationPath.append(route)
     }
 

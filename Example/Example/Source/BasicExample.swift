@@ -32,8 +32,6 @@ struct BasicExample: View {
     }
 }
 
-// TODO: Issue. Multiple unnecessary updates of init on next/back.
-
 // MARK: Home View
 
 @Observable
@@ -41,12 +39,15 @@ final class WelcomeViewModel {
     private let router: AppRouter
 
     init(router: AppRouter) {
-        print("INIT: WelcomeViewModel \(Date().timeIntervalSince1970)")
         self.router = router
     }
 
-    func onAction() {
-        router.navigate(to: Path.home)
+    func onNavigate() {
+        router.navigate(to: .home)
+    }
+
+    func onShow() {
+        router.show(route: .home)
     }
 }
 
@@ -60,12 +61,18 @@ struct WelcomeView: View {
     }
 
     var body: some View {
-        let _ = print("INIT: Welcome Body \(Date().timeIntervalSince1970)")
-        Button("Next") {
-            viewModel.onAction()
+//        let _ = print("INIT: Welcome Body \(Date().timeIntervalSince1970)")
+        VStack {
+            Button("Next") {
+                viewModel.onNavigate()
+            }
+            .font(.title)
+
+            Button("Show") {
+                viewModel.onShow()
+            }
+            .font(.title)
         }
-        .font(.title)
-        .navigationTitle("Welcome")
     }
 }
 
@@ -80,10 +87,12 @@ struct HomeView: View {
     }
 
     var body: some View {
-        Button("Next") {
-            action()
+        ZStack {
+            Color.red.ignoresSafeArea()
+            Button("Next") {
+                action()
+            }
+            .font(.title)
         }
-        .font(.title)
-        .navigationTitle("Home")
     }
 }

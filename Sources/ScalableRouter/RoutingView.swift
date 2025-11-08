@@ -13,7 +13,6 @@ public struct RoutingView<Route, Content>: View where Route: Identifiable, Route
 
     private let rootContent: Content
 
-    @ViewBuilder
     private let content: (Route, Router<Route>) -> Content
 
     /// Internal initializer used to present a new route with its own navigation context.
@@ -49,25 +48,20 @@ public struct RoutingView<Route, Content>: View where Route: Identifiable, Route
 
     public var body: some View {
         if hasNavigation {
-            NavigationStack(path: $router.navigationPath) {
-                rootView
-                    .show(item: $router.presentedItem,
-                          style: router.presentationStyle,
-                          content: makePresentedContent)
+            RoutingStackView(router: router) {
+                rootContent
+            } destination: {
+                content($0, router)
             }
+            .show(item: $router.presentedItem,
+                  style: router.presentationStyle,
+                  content: makePresentedContent)
         } else {
             content(presentedRoot, router)
                 .show(item: $router.presentedItem,
                       style: router.presentationStyle,
                       content: makePresentedContent)
         }
-    }
-
-    private var rootView: some View {
-        rootContent
-            .navigationDestination(for: Route.self, destination: {
-                content($0, router)
-            })
     }
 
     private func makePresentedContent(for item: Route) -> some View {
@@ -80,9 +74,11 @@ public struct RoutingView<Route, Content>: View where Route: Identifiable, Route
 extension View {
 
     @ViewBuilder
-    fileprivate func show<Item, Content>(item: Binding<Item?>,
-                                         style: PresentationStyle,
-                                         @ViewBuilder content: @escaping (Item) -> Content) -> some View where Item: Identifiable, Content: View {
+    fileprivate func show<Item, Content>(
+        item: Binding<Item?>,
+        style: PresentationStyle,
+        @ViewBuilder content: @escaping (Item) -> Content
+    ) -> some View where Item: Identifiable, Content: View {
         switch style {
         case .fullscreen:
 #if !os(macOS)
