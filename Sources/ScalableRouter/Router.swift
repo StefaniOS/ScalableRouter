@@ -5,7 +5,7 @@ import Foundation
 /// A router class that manages navigation and presentation logic for screens.
 /// This is a generic class where `Route` represents the type of route used for navigation.
 @Observable
-public final class Router<Route: Hashable>: Routing {
+public final class Router<Route: Hashable>: Routable {
 
     /// The root route of the navigation hierarchy.
     public let root: Route?

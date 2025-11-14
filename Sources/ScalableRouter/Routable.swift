@@ -1,8 +1,8 @@
 //  Created by Stepan Vardanyan on 27.11.24.
 
-public protocol Routing: Navigating, Presenting, TabBarSelecting { }
+public protocol Routable: Navigable, Presentable, Tabbable { }
 
-public protocol Navigating<T> {
+public protocol Navigable<T> {
 
     associatedtype T
 
@@ -17,7 +17,7 @@ public protocol Navigating<T> {
     func navigateToRoot()
 }
 
-public protocol Presenting<S> {
+public protocol Presentable<S> {
 
     associatedtype S
 
@@ -34,7 +34,7 @@ public protocol Presenting<S> {
     func closeAll()
 }
 
-public protocol TabBarSelecting {
+public protocol Tabbable {
 
     var selectedTabIndex: Int? { get }
 

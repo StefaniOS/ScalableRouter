@@ -28,9 +28,9 @@ private struct RoutingController<Route: Hashable, Content: View, DestinationCont
     let destination: (Route) -> DestinationContent
 
     func makeUIViewController(context: Context) -> UINavigationController {
-        let hostingController = UIHostingController(rootView: rootContent())
-        let navigationController = UINavigationController(rootViewController: hostingController)
-        setInitialViewControllers(navigationController)
+        let rootViewController = makeRootViewController()
+        let navigationController = UINavigationController(rootViewController: rootViewController)
+        navigationController.navigationBar.prefersLargeTitles = true
         return navigationController
     }
 
@@ -39,21 +39,25 @@ private struct RoutingController<Route: Hashable, Content: View, DestinationCont
         guard let route = router.navigationPath.last else { return }
         guard router.presentedItem == nil else { return }
         if router.navigationPath.count > navigationController.viewControllers.count - 1 {
-            let destinationViewController = makeViewController(for: route)
+            let destinationViewController = makeDestinationViewController(for: route)
             navigationController.pushViewController(destinationViewController, animated: true)
             router.isNavigating = false
         }
     }
 
-    private func setInitialViewControllers(_ navigationController: UINavigationController) {
-        guard !router.navigationPath.isEmpty else { return }
-        let viewControllers = router.navigationPath.map {
-            makeViewController(for: $0)
+    private func makeRootViewController() -> UIViewController {
+        let viewController = UIHostingController(rootView: rootContent())
+        if let root = router.root as? Configurable {
+            viewController.configure(for: root)
         }
-        navigationController.setViewControllers(viewControllers, animated: false)
+        return viewController
     }
 
-    private func makeViewController(for route: Route) -> UIViewController {
-        UIHostingController(rootView: destination(route))
+    private func makeDestinationViewController(for route: Route) -> UIViewController {
+        let viewController = UIHostingController(rootView: destination(route))
+        if let route = route as? Configurable {
+            viewController.configure(for: route)
+        }
+        return viewController
     }
 }

@@ -2,7 +2,7 @@
 
 import SwiftUI
 
-public struct RoutingView<Route, Content>: View where Route: Identifiable, Route: Hashable, Content: View {
+public struct RoutingView<Route, Content>: View where Route: (Hashable & Identifiable), Content: View {
 
     @Bindable
     private var router: Router<Route>
@@ -47,20 +47,22 @@ public struct RoutingView<Route, Content>: View where Route: Identifiable, Route
     }
 
     public var body: some View {
+        contentView
+            .show(item: $router.presentedItem,
+                  style: router.presentationStyle,
+                  content: makePresentedContent)
+    }
+
+    @ViewBuilder
+    private var contentView: some View {
         if hasNavigation {
             RoutingStackView(router: router) {
                 rootContent
             } destination: {
                 content($0, router)
             }
-            .show(item: $router.presentedItem,
-                  style: router.presentationStyle,
-                  content: makePresentedContent)
         } else {
             content(presentedRoot, router)
-                .show(item: $router.presentedItem,
-                      style: router.presentationStyle,
-                      content: makePresentedContent)
         }
     }
 
