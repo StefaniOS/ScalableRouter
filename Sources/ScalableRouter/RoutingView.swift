@@ -1,6 +1,7 @@
 //  Created by Stepan Vardanyan on 27.11.24.
 
 import SwiftUI
+import os.log
 
 public struct RoutingView<Route, Content>: View where Route: (Hashable & Identifiable), Content: View {
 
@@ -14,6 +15,8 @@ public struct RoutingView<Route, Content>: View where Route: (Hashable & Identif
     private let rootContent: Content
 
     private let content: (Route, Router<Route>) -> Content
+
+    @State private var navigationController: UINavigationController?
 
     /// Internal initializer used to present a new route with its own navigation context.
     fileprivate init(presentedRoot: Route,
@@ -54,20 +57,65 @@ public struct RoutingView<Route, Content>: View where Route: (Hashable & Identif
     }
 
     @ViewBuilder
-    private var contentView: some View {
+    var contentView: some View {
         if hasNavigation {
-            RoutingStackView(router: router) {
-                rootContent
-            } destination: {
-                content($0, router)
-            }
+            navigationStack
         } else {
             content(presentedRoot, router)
         }
     }
 
+    private var navigationStack: some View {
+        NavigationStack {
+            UIHostingController(rootView: rootContent)
+                .rootView
+                .viewController {
+                    navigationController = $0.navigationController
+                }
+        }
+        .onChange(of: router.navigationPath, onNavigationPathChange)
+    }
+}
+
+// MARK: - Navigation Methods
+
+extension RoutingView {
+    private func makeDestinationViewController(for route: Route) -> UIViewController {
+        let rootView = content(route, router).configure(for: route)
+        let viewController = UIHostingController(rootView: rootView)
+        viewController.configure(for: route)
+        return viewController
+    }
+
+    private func onNavigationPathChange(_ oldValue: [Route], _ newValue: [Route]) {
+        if newValue.count > oldValue.count {
+            guard let route = newValue.last else { return }
+            let destinationViewController = makeDestinationViewController(for: route)
+            navigationController?.pushViewController(destinationViewController, animated: true)
+        } else if newValue.count == oldValue.count - 1 {
+            navigationController?.popViewController(animated: true)
+        } else if newValue.count == 0 {
+            navigationController?.popToRootViewController(animated: true)
+        } else {
+            let index = newValue.count - 1
+            guard let count = navigationController?.viewControllers.count, count > index else { return }
+            guard let viewController = navigationController?.viewControllers[index] else {
+                Logger.log(level: .warning, "Could not find view controller to pop to")
+                return
+            }
+            navigationController?.popToViewController(viewController, animated: true)
+        }
+    }
+}
+
+// MARK: - Presentation Methods
+
+extension RoutingView {
     private func makePresentedContent(for item: Route) -> some View {
-        guard let root = router.root else { fatalError("Root route must not be nil") }
+        guard let root = router.root else {
+            assertionFailure("Root route must not be nil")
+            return self
+        }
         let newRouter = Router(root: root, presentingRouter: router)
         return RoutingView(presentedRoot: item, router: newRouter, navigable: router.hasNavigation, content: content)
     }
@@ -83,9 +131,9 @@ extension View {
     ) -> some View where Item: Identifiable, Content: View {
         switch style {
         case .fullscreen:
-#if !os(macOS)
+            #if !os(macOS)
             fullScreenCover(item: item, content: content)
-#endif
+            #endif
         case .sheet:
             sheet(item: item, content: content)
         }

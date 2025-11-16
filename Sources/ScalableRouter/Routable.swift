@@ -12,7 +12,17 @@ public protocol Navigable<T> {
 
     func navigateBack()
 
-    func navigateBack(to route: T)
+    /// Navigates back in the navigation path to the specified `route`.
+    ///
+    /// - Parameters:
+    ///   - route: The target route to navigate back to.
+    ///   - fromEnd: Determines which occurrence of `route` to navigate to if there are multiple identical routes in the path.
+    ///              - `false` navigates to the **first occurrence**.
+    ///              - `true` (default behavior) navigates to the **last occurrence**.
+    ///
+    /// If the route is not present in the navigation path, an assertion failure is triggered in debug builds.
+    /// All routes after the selected occurrence will be removed from the navigation path.
+    func navigateBack(to route: T, fromEnd: Bool)
 
     func navigateToRoot()
 }

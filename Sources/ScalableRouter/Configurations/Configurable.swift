@@ -10,30 +10,6 @@ public protocol Configurable {
 
 public extension Configurable {
     var navigationTitle: String? { nil }
-    var navigationBarTitleDisplayMode: NavigationBarItem.TitleDisplayMode { .inline }
+    var navigationBarTitleDisplayMode: NavigationBarItem.TitleDisplayMode { .automatic }
     var navigationBarBackButtonHidden: Bool { false }
-}
-
-extension UIViewController {
-    func configure<Route>(for route: Route) -> Self where Route: Configurable {
-        navigationItem.title = route.navigationTitle
-        navigationItem.largeTitleDisplayMode = route.navigationBarTitleDisplayMode.asLargeTitleDisplayMode()
-        navigationItem.hidesBackButton = route.navigationBarBackButtonHidden
-        return self
-    }
-}
-
-private extension NavigationBarItem.TitleDisplayMode {
-    func asLargeTitleDisplayMode() -> UINavigationItem.LargeTitleDisplayMode {
-        switch self {
-        case .automatic:
-            return .automatic
-        case .large:
-            return .always
-        case .inline:
-            return .never
-        @unknown default:
-            return .automatic
-        }
-    }
 }
