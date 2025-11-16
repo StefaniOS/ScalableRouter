@@ -1,11 +1,5 @@
 //  Created by Stepan Vardanyan on 10.12.24.
 
-/// Defines the presentation style for a screen.
-public enum PresentationStyle {
-    case fullscreen
-    case sheet
-}
-
 // MARK: Presentation
 
 public extension Router {

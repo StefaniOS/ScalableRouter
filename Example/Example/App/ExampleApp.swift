@@ -6,8 +6,13 @@ import SwiftUI
 struct ExampleApp: App {
     var body: some Scene {
         WindowGroup {
-            //BasicExample()
+            #if EXAMPLE_1
+            BasicExample()
+            #elseif EXAMPLE_2
+            ConfigurableNavigationExample()
+            #elseif EXAMPLE_3
             TabViewExample()
+            #endif
         }
     }
 }

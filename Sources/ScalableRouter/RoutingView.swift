@@ -67,11 +67,7 @@ public struct RoutingView<Route, Content>: View where Route: (Hashable & Identif
 
     private var navigationStack: some View {
         NavigationStack {
-            UIHostingController(rootView: rootContent)
-                .rootView
-                .viewController {
-                    navigationController = $0.navigationController
-                }
+            makeRootView()
         }
         .onChange(of: router.navigationPath, onNavigationPathChange)
     }
@@ -80,6 +76,17 @@ public struct RoutingView<Route, Content>: View where Route: (Hashable & Identif
 // MARK: - Navigation Methods
 
 extension RoutingView {
+    private func makeRootView() -> some View {
+        let rootView = rootContent
+            .configure(for: router.root)
+            .viewController {
+                navigationController = $0.navigationController
+            }
+        let rootViewController = UIHostingController(rootView: rootView)
+        rootViewController.configure(for: router.root)
+        return rootViewController.rootView
+    }
+
     private func makeDestinationViewController(for route: Route) -> UIViewController {
         let rootView = content(route, router).configure(for: route)
         let viewController = UIHostingController(rootView: rootView)
@@ -118,24 +125,5 @@ extension RoutingView {
         }
         let newRouter = Router(root: root, presentingRouter: router)
         return RoutingView(presentedRoot: item, router: newRouter, navigable: router.hasNavigation, content: content)
-    }
-}
-
-extension View {
-
-    @ViewBuilder
-    fileprivate func show<Item, Content>(
-        item: Binding<Item?>,
-        style: PresentationStyle,
-        @ViewBuilder content: @escaping (Item) -> Content
-    ) -> some View where Item: Identifiable, Content: View {
-        switch style {
-        case .fullscreen:
-            #if !os(macOS)
-            fullScreenCover(item: item, content: content)
-            #endif
-        case .sheet:
-            sheet(item: item, content: content)
-        }
     }
 }

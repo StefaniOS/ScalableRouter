@@ -2,8 +2,8 @@
 
 import SwiftUI
 
-public extension View {
-    func viewController(completion: @escaping (UIViewController) -> Void) -> some View {
+extension View {
+    func viewController(completion: @escaping (_ viewController: UIViewController) -> Void) -> some View {
         self.background {
             ViewControllerRepresentable(completion: completion)
         }
