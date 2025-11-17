@@ -6,9 +6,12 @@ import SwiftUI
 
 struct HomeView: View {
     let action: () -> Void
+    let dismiss: (() -> Void)?
 
-    init(action: @escaping () -> Void) {
+    init(action: @escaping () -> Void,
+         dismiss: (() -> Void)? = nil) {
         self.action = action
+        self.dismiss = dismiss
         print("INIT: Home \(Date().timeIntervalSince1970)")
     }
 
@@ -19,6 +22,13 @@ struct HomeView: View {
                 action()
             }
             .font(.title)
+        }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("close") {
+                    dismiss?()
+                }
+            }
         }
     }
 }

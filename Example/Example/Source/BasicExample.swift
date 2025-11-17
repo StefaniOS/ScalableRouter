@@ -16,6 +16,8 @@ struct BasicExample: View {
             case .home:
                 HomeView {
                     router.navigate(to: .welcome)
+                } dismiss: {
+                    router.dismiss()
                 }
             }
         }

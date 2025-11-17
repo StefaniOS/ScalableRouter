@@ -16,8 +16,6 @@ public struct RoutingView<Route, Content>: View where Route: (Hashable & Identif
 
     private let content: (Route, Router<Route>) -> Content
 
-    @State private var navigationController: UINavigationController?
-
     /// Internal initializer used to present a new route with its own navigation context.
     fileprivate init(presentedRoot: Route,
                      router: Router<Route>,
@@ -61,7 +59,7 @@ public struct RoutingView<Route, Content>: View where Route: (Hashable & Identif
         if hasNavigation {
             navigationStack
         } else {
-            content(presentedRoot, router)
+            rootContent
         }
     }
 
@@ -80,7 +78,7 @@ extension RoutingView {
         let rootView = rootContent
             .configure(for: router.root)
             .viewController {
-                navigationController = $0.navigationController
+                router.navigationController = $0.navigationController
             }
         let rootViewController = UIHostingController(rootView: rootView)
         rootViewController.configure(for: router.root)
@@ -95,22 +93,20 @@ extension RoutingView {
     }
 
     private func onNavigationPathChange(_ oldValue: [Route], _ newValue: [Route]) {
+        guard let navigationController = router.navigationController else { return }
         if newValue.count > oldValue.count {
             guard let route = newValue.last else { return }
             let destinationViewController = makeDestinationViewController(for: route)
-            navigationController?.pushViewController(destinationViewController, animated: true)
+            navigationController.pushViewController(destinationViewController, animated: true)
         } else if newValue.count == oldValue.count - 1 {
-            navigationController?.popViewController(animated: true)
+            navigationController.popViewController(animated: true)
         } else if newValue.count == 0 {
-            navigationController?.popToRootViewController(animated: true)
+            navigationController.popToRootViewController(animated: true)
         } else {
             let index = newValue.count - 1
-            guard let count = navigationController?.viewControllers.count, count > index else { return }
-            guard let viewController = navigationController?.viewControllers[index] else {
-                Logger.log(level: .warning, "Could not find view controller to pop to")
-                return
-            }
-            navigationController?.popToViewController(viewController, animated: true)
+            guard navigationController.viewControllers.count > index else { return }
+            let viewController = navigationController.viewControllers[index]
+            navigationController.popToViewController(viewController, animated: true)
         }
     }
 }

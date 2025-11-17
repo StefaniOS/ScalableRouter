@@ -1,6 +1,7 @@
 //  Created by Stepan Vardanyan on 28.11.24.
 
 import Foundation
+import UIKit
 
 /// A router class that manages navigation and presentation logic for screens.
 /// This is a generic class where `Route` represents the type of route used for navigation.
@@ -12,6 +13,9 @@ public final class Router<Route: Hashable>: Routable {
 
     /// The navigation path representing the stack of routes in the navigation hierarchy.
     var navigationPath: [Route] = []
+
+    /// A reference to the underlying navigationController of NavigationStack.
+    weak var navigationController: UINavigationController?
 
     /// The currently presented screen's corresponding route, if any.
     var presentedItem: Route?

@@ -17,8 +17,16 @@ final class WelcomeViewModel {
         router.navigate(to: .home)
     }
 
-    func onShow() {
+    func onShowWelcome() {
+        router.show(route: .welcome)
+    }
+
+    func onShowHome() {
         router.show(route: .home)
+    }
+
+    func onDismiss() {
+        router.dismiss()
     }
 }
 
@@ -38,10 +46,22 @@ struct WelcomeView: View {
             }
             .font(.title)
 
-            Button("Show") {
-                viewModel.onShow()
+            Button("Show Home") {
+                viewModel.onShowHome()
             }
             .font(.title)
+
+            Button("Show Welcome") {
+                viewModel.onShowWelcome()
+            }
+            .font(.title)
+        }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("close") {
+                    viewModel.onDismiss()
+                }
+            }
         }
     }
 }
