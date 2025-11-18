@@ -1,6 +1,5 @@
 //  Created by Stepan Vardanyan on 23.10.25.
 
-#if EXAMPLE_1
 import SwiftUI
 import ScalableRouter
 
@@ -23,4 +22,3 @@ struct BasicExample: View {
         }
     }
 }
-#endif // EXAMPLE_1

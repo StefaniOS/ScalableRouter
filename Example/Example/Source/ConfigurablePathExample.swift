@@ -1,9 +1,9 @@
 //  Created by Stepan Vardanyan on 23.10.25.
 
-#if EXAMPLE_2 || EXAMPLE_3
 import SwiftUI
 import ScalableRouter
 
+#if EXAMPLE_2 || EXAMPLE_3
 extension AppPath: Configurable {
     var navigationTitle: String? {
         "\(self)".capitalized
@@ -17,6 +17,8 @@ extension AppPath: Configurable {
         .large
     }
 }
+
+#endif // EXAMPLE_2 || EXAMPLE_3
 
 struct ConfigurableNavigationExample: View {
 
@@ -35,4 +37,3 @@ struct ConfigurableNavigationExample: View {
         }
     }
 }
-#endif // EXAMPLE_2

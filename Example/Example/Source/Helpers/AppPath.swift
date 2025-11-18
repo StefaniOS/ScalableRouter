@@ -4,9 +4,7 @@ import ScalableRouter
 
 typealias AppRouter = Router<AppPath>
 
-enum AppPath: Identifiable {
+enum AppPath {
     case welcome
     case home
-
-    var id: String { "\(self)" }
 }

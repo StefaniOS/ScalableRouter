@@ -3,7 +3,7 @@
 import SwiftUI
 import os.log
 
-public struct RoutingView<Route, Content>: View where Route: (Hashable & Identifiable), Content: View {
+public struct RoutingView<Route, Content>: View where Route: Hashable, Content: View {
 
     @Bindable
     private var router: Router<Route>
