@@ -114,12 +114,21 @@ extension RoutingView {
 // MARK: - Presentation Methods
 
 extension RoutingView {
+    /// Creates the content view for a presented route.
+    ///
+    /// This function is responsible for creating a new `RoutingView` instance when a route needs to be presented
+    /// (e.g., as a sheet, popover, or fullscreen cover). It establishes the proper router hierarchy by creating
+    /// a new router that has the current router as its parent.
+    ///
+    /// - Parameter item: The route to be presented
+    /// - Returns: A new `RoutingView` configured for the presented route with its own router context
+    ///
+    /// - Note: The returned view inherits navigation capabilities from the presenting router,
+    ///         allowing nested navigation within presented content when appropriate.
     private func makePresentedContent(for item: Route) -> some View {
-        guard let root = router.root else {
-            assertionFailure("Root route must not be nil")
-            return self
-        }
-        let newRouter = Router(root: root, presentingRouter: router)
-        return RoutingView(presentedRoot: item, router: newRouter, navigable: router.hasNavigation, content: content)
+        let presentingRouter = router
+        let presentedRouter = Router(root: item, presentingRouter: presentingRouter)
+        let navigable = presentingRouter.hasNavigation
+        return RoutingView(presentedRoot: item, router: presentedRouter, navigable: navigable, content: content)
     }
 }
