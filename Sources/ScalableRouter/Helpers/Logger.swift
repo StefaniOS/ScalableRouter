@@ -1,6 +1,6 @@
 //  Created by Stepan Vardanyan on 16.11.25.
 
-import os.log
+import OSLog
 
 extension OSLogType {
 

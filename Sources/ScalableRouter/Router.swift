@@ -1,6 +1,5 @@
 //  Created by Stepan Vardanyan on 28.11.24.
 
-import Foundation
 import UIKit
 
 /// A router class that manages navigation and presentation logic for screens.
@@ -17,11 +16,12 @@ public final class Router<Route: Hashable>: Routable {
     /// A reference to the underlying navigationController of NavigationStack.
     weak var navigationController: UINavigationController?
 
-    /// The currently presented screen's corresponding route, if any.
-    var presentedItem: Route?
+    /// Presentation items
+    var presentedSheetItem: Route?
+    var presentedFullscreenItem: Route?
 
     /// The style in which the presented screen is displayed.
-    var presentationStyle: PresentationStyle = .sheet
+    var presentationStyle: PresentationStyle?
 
     /// A flag indicating whether the presented screen has a navigation stack.
     var hasNavigation: Bool = true

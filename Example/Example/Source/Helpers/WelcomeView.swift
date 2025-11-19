@@ -18,7 +18,7 @@ final class WelcomeViewModel {
     }
 
     func onShowWelcome() {
-        router.show(route: .welcome)
+        router.show(route: .welcome, style: .fullscreen)
     }
 
     func onShowHome() {

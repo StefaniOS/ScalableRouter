@@ -1,7 +1,6 @@
 //  Created by Stepan Vardanyan on 27.11.24.
 
 import SwiftUI
-import os.log
 
 public struct RoutingView<Route, Content>: View where Route: Hashable, Content: View {
 
@@ -49,9 +48,8 @@ public struct RoutingView<Route, Content>: View where Route: Hashable, Content: 
 
     public var body: some View {
         contentView
-            .show(item: $router.presentedItem,
-                  style: router.presentationStyle,
-                  content: makePresentedContent)
+            .showFullScreen(item: $router.presentedFullscreenItem, content: makePresentedContent)
+            .showSheet(item: $router.presentedSheetItem, content: makePresentedContent)
     }
 
     @ViewBuilder

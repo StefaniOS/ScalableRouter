@@ -1,6 +1,6 @@
 //  Created by Stepan Vardanyan on 10.12.24.
 
-import os.log
+import OSLog
 
 // MARK: Navigation
 
