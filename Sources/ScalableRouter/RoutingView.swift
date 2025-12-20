@@ -62,44 +62,14 @@ public struct RoutingView<Route, Content>: View where Route: Hashable, Content: 
     }
 
     private var navigationStack: some View {
-        NavigationStack {
-            makeRootView()
-        }
-        .onChange(of: router.navigationPath, onNavigationPathChange)
-    }
-}
-
-// MARK: - Navigation Methods
-
-extension RoutingView {
-    private func makeRootView() -> some View {
-        let rootView = rootContent
-            .viewController {
-                router.navigationController = $0.navigationController
-            }
-        return UIHostingController(rootView: rootView).rootView
-    }
-
-    private func makeDestinationViewController(for route: Route) -> UIViewController {
-        let rootView = content(route, router)
-        return UIHostingController(rootView: rootView)
-    }
-
-    private func onNavigationPathChange(_ oldValue: [Route], _ newValue: [Route]) {
-        guard let navigationController = router.navigationController else { return }
-        if newValue.count > oldValue.count {
-            guard let route = newValue.last else { return }
-            let destinationViewController = makeDestinationViewController(for: route)
-            navigationController.pushViewController(destinationViewController, animated: true)
-        } else if newValue.count == oldValue.count - 1 {
-            navigationController.popViewController(animated: true)
-        } else if newValue.count == 0 {
-            navigationController.popToRootViewController(animated: true)
-        } else {
-            let index = newValue.count - 1
-            guard navigationController.viewControllers.count > index else { return }
-            let viewController = navigationController.viewControllers[index]
-            navigationController.popToViewController(viewController, animated: true)
+        NavigationStack(path: $router.navigationPath) {
+            rootContent
+                .navigationDestination(for: Route.self) { route in
+                    EquatableView(route: route) {
+                        content(route, router)
+                    }
+                    .id(route)
+                }
         }
     }
 }

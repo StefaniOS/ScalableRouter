@@ -1,6 +1,6 @@
 //  Created by Stepan Vardanyan on 28.11.24.
 
-import UIKit
+import SwiftUI
 
 /// A router class that manages navigation and presentation logic for screens.
 /// This is a generic class where `Route` represents the type of route used for navigation.
@@ -12,9 +12,6 @@ public final class Router<Route: Hashable>: Routable {
 
     /// The navigation path representing the stack of routes in the navigation hierarchy.
     var navigationPath: [Route] = []
-
-    /// A reference to the underlying navigationController of NavigationStack.
-    weak var navigationController: UINavigationController?
 
     /// Presentation items
     var presentedSheetItem: Route?
@@ -29,11 +26,6 @@ public final class Router<Route: Hashable>: Routable {
     /// A reference to the router instance that is presenting the current screen.
     /// This establishes a parent-child relationship between routers.
     weak var presentingRouter: Router?
-
-    /// A flag indicating whether a navigation push (or route transition) is currently in progress.
-    /// This can be used to prevent multiple simultaneous navigations or to trigger UI updates
-    /// while the navigation animation is running.
-    var isNavigating: Bool = false
 
     /// Private initializer for internal use, allowing configuration of the root route
     /// and the reference to the presenting router.

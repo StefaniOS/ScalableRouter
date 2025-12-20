@@ -26,7 +26,6 @@ struct RouterTests {
         #expect(router.presentedSheetItem == nil)
         #expect(router.presentedFullscreenItem == nil)
         #expect(router.hasNavigation == true)
-        #expect(router.isNavigating == false)
     }
     
     @Test("Router initializes without root route")
@@ -56,7 +55,6 @@ struct RouterTests {
         router.navigate(to: .profile)
         
         #expect(router.navigationPath == [.profile])
-        #expect(router.isNavigating == true)
     }
     
     @Test("Navigate to multiple routes builds navigation stack")
@@ -298,16 +296,6 @@ struct RouterTests {
         router1.selectTab(at: 3)
         
         #expect(router2.selectedTabIndex == 3)
-    }
-    
-    // MARK: - Edge Case Tests
-    
-    @Test("Navigation controller reference is weak")
-    func navigationControllerWeakReference() {
-        let router = Router(root: TestRoute.home)
-        
-        // This mainly tests that the property exists and is weak
-        #expect(router.navigationController == nil)
     }
     
     @Test("Presenting router reference is weak")
