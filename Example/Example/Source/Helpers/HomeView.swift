@@ -6,27 +6,34 @@ import SwiftUI
 
 struct HomeView: View {
     let action: () -> Void
-    let dismiss: (() -> Void)?
+    let close: (() -> Void)?
 
     init(action: @escaping () -> Void,
-         dismiss: (() -> Void)? = nil) {
+         close: (() -> Void)? = nil) {
         self.action = action
-        self.dismiss = dismiss
+        self.close = close
         print("INIT: Home \(Date().timeIntervalSince1970)")
     }
 
     var body: some View {
         ZStack {
-            Color.red.ignoresSafeArea()
-            Button("Next") {
-                action()
+            Color.red.opacity(0.3).ignoresSafeArea()
+
+            HStack {
+                Button("Back") {
+                    close?()
+                }
+
+                Button("Next") {
+                    action()
+                }
             }
-            .font(.title)
+            .buttonStyle(.borderedProminent)
         }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button("close") {
-                    dismiss?()
+                Button("Done", systemImage: "checkmark") {
+                    close?()
                 }
             }
         }

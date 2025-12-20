@@ -2,17 +2,28 @@
 
 import SwiftUI
 
+enum Example: String {
+    case basic
+    case tab
+
+    static let current: Example = {
+        guard let env = ProcessInfo.processInfo.environment["EXAMPLE"] else {
+            return .basic
+        }
+        return Example(rawValue: env) ?? .basic
+    }()
+}
+
 @main
 struct ExampleApp: App {
     var body: some Scene {
         WindowGroup {
-            #if EXAMPLE_1
-            BasicExample()
-            #elseif EXAMPLE_2
-            ConfigurableNavigationExample()
-            #elseif EXAMPLE_3
-            TabViewExample()
-            #endif
+            switch Example.current {
+            case .basic:
+                BasicExample()
+            case .tab:
+                TabViewExample()
+            }
         }
     }
 }

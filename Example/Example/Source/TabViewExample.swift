@@ -33,6 +33,8 @@ struct TabViewExample: View {
             case .home:
                 HomeView {
                     router.navigate(to: .welcome)
+                } close: {
+                    router.close()
                 }
             }
         }

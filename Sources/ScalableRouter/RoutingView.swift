@@ -74,20 +74,15 @@ public struct RoutingView<Route, Content>: View where Route: Hashable, Content: 
 extension RoutingView {
     private func makeRootView() -> some View {
         let rootView = rootContent
-            .configure(for: router.root)
             .viewController {
                 router.navigationController = $0.navigationController
             }
-        let rootViewController = UIHostingController(rootView: rootView)
-        rootViewController.configure(for: router.root)
-        return rootViewController.rootView
+        return UIHostingController(rootView: rootView).rootView
     }
 
     private func makeDestinationViewController(for route: Route) -> UIViewController {
-        let rootView = content(route, router).configure(for: route)
-        let viewController = UIHostingController(rootView: rootView)
-        viewController.configure(for: route)
-        return viewController
+        let rootView = content(route, router)
+        return UIHostingController(rootView: rootView)
     }
 
     private func onNavigationPathChange(_ oldValue: [Route], _ newValue: [Route]) {

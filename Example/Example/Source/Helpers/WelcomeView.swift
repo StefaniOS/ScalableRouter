@@ -13,7 +13,11 @@ final class WelcomeViewModel {
         self.router = router
     }
 
-    func onNavigate() {
+    func onNavigateBack() {
+        router.navigateBack()
+    }
+
+    func onNext() {
         router.navigate(to: .home)
     }
 
@@ -40,25 +44,33 @@ struct WelcomeView: View {
     }
 
     var body: some View {
-        VStack {
-            Button("Next") {
-                viewModel.onNavigate()
-            }
-            .font(.title)
+        ZStack {
+            Color.green.opacity(0.3).ignoresSafeArea()
 
-            Button("Show Home") {
-                viewModel.onShowHome()
-            }
-            .font(.title)
+            VStack {
+                HStack {
+                    Button("Back") {
+                        viewModel.onNavigateBack()
+                    }
 
-            Button("Show Welcome") {
-                viewModel.onShowWelcome()
+                    Button("Next") {
+                        viewModel.onNext()
+                    }
+                }
+
+                Button("Show Home") {
+                    viewModel.onShowHome()
+                }
+
+                Button("Show Welcome") {
+                    viewModel.onShowWelcome()
+                }
             }
-            .font(.title)
+            .buttonStyle(.borderedProminent)
         }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button("close") {
+                Button("close", systemImage: "xmark") {
                     viewModel.onDismiss()
                 }
             }
