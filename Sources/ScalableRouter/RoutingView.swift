@@ -4,7 +4,7 @@ import SwiftUI
 
 public struct RoutingView<Route, Content>: View where Route: Hashable, Content: View {
 
-    @Bindable
+    @ObservedObject
     private var router: Router<Route>
 
     private let presentedRoot: Route
@@ -20,7 +20,7 @@ public struct RoutingView<Route, Content>: View where Route: Hashable, Content: 
                      router: Router<Route>,
                      navigable: Bool,
                      @ViewBuilder content: @escaping (_ route: Route, _ router: Router<Route>) -> Content) {
-        _router = Bindable(router)
+        _router = ObservedObject(wrappedValue: router)
         self.presentedRoot = presentedRoot
         self.hasNavigation = navigable
         self.rootContent = content(presentedRoot, router)
@@ -38,7 +38,7 @@ public struct RoutingView<Route, Content>: View where Route: Hashable, Content: 
     ///                           Use this for parameter to navigate inside the top presented view in case it allows navigation.
     public init(router: Router<Route>,
                 @ViewBuilder content: @escaping (_ route: Route, _ router: Router<Route>) -> Content) {
-        _router = Bindable(router)
+        _router = ObservedObject(wrappedValue: router)
         guard let root = router.root else { fatalError("Root route must not be nil") }
         self.presentedRoot = root
         self.hasNavigation = true

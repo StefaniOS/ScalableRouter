@@ -4,18 +4,17 @@ import SwiftUI
 
 /// A router class that manages navigation and presentation logic for screens.
 /// This is a generic class where `Route` represents the type of route used for navigation.
-@Observable
-public final class Router<Route: Hashable>: Routable {
+public final class Router<Route: Hashable>: ObservableObject, Routable {
 
     /// The root route of the navigation hierarchy.
     public let root: Route?
 
     /// The navigation path representing the stack of routes in the navigation hierarchy.
-    var navigationPath: [Route] = []
+    @Published var navigationPath: [Route] = []
 
     /// Presentation items
-    var presentedSheetItem: Route?
-    var presentedFullscreenItem: Route?
+    @Published var presentedSheetItem: Route?
+    @Published var presentedFullscreenItem: Route?
 
     /// The style in which the presented screen is displayed.
     var presentationStyle: PresentationStyle?
