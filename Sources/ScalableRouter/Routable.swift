@@ -1,8 +1,8 @@
 //  Created by Stepan Vardanyan on 27.11.24.
 
-public protocol Routable: Navigable, Presentable, Tabbable { }
+@MainActor public protocol Routable: Navigable, Presentable, Tabbable { }
 
-public protocol Navigable<T> {
+@MainActor public protocol Navigable<T> {
 
     associatedtype T
 
@@ -27,7 +27,7 @@ public protocol Navigable<T> {
     func navigateToRoot()
 }
 
-public protocol Presentable<S> {
+@MainActor public protocol Presentable<S> {
 
     associatedtype S
 
@@ -44,7 +44,7 @@ public protocol Presentable<S> {
     func closeAll()
 }
 
-public protocol Tabbable {
+@MainActor public protocol Tabbable {
 
     var selectedTabIndex: Int? { get }
 

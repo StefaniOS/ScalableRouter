@@ -18,7 +18,7 @@ extension OSLogType {
 
 extension Logger {
 
-    static func log(level: OSLogType, _ message: String) {
+    nonisolated static func log(level: OSLogType, _ message: String) {
         let logger = Logger(subsystem: "ScalableRouter", category: "Routing")
         logger.log(level: level, "\(level.emoji) \(message)")
     }
