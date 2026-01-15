@@ -4,7 +4,7 @@ import SwiftUI
 
 /// A router class that manages navigation and presentation logic for screens.
 /// This is a generic class where `Route` represents the type of route used for navigation.
-@MainActor
+@MainActor @preconcurrency
 public final class Router<Route: Hashable>: ObservableObject, @MainActor Routable {
 
     /// The root route of the navigation hierarchy.
