@@ -69,7 +69,6 @@ public struct RoutingView<Route, Content>: View where Route: Hashable, Content: 
                     EquatableView(route: route) {
                         content(route, router)
                     }
-                    .id(route)
                 }
         }
     }
